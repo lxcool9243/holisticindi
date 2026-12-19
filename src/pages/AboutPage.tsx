@@ -1,0 +1,127 @@
+import { ArrowRight, Award, CheckCircle2, HeartHandshake, Leaf } from 'lucide-react';
+import { Link } from 'react-router-dom';
+
+const pillars = [
+  'Personalized Ayurvedic nutrition matched to your digestion and daily schedule',
+  'Therapeutic online yoga and breathwork safe for every experience level',
+  'Dedicated organ-support guidance for kidney, liver, and metabolic health',
+  'Ongoing 1-on-1 check-ins so healthy habits actually stick long-term',
+];
+
+const practitioners = [
+  {
+    name: 'Dr. Ananya Sharma, BAMS',
+    role: 'Lead Ayurveda & Lifestyle Consultant',
+    bio: 'Specializes in digestive health, metabolic balance, and sustainable Dinacharya routines.',
+  },
+  {
+    name: 'Meera Patel, RYT-500',
+    role: 'Therapeutic Yoga & Pranayama Lead',
+    bio: 'Guides restorative 1-on-1 yoga sessions focused on stress resilience, mobility, and breath.',
+  },
+  {
+    name: 'Rohan Nair, MS Nutrition',
+    role: 'Holistic Nutrition Coach',
+    bio: 'Designs practical whole-food meal frameworks for kidney, liver, and everyday vitality.',
+  },
+];
+
+export function AboutPage() {
+  return (
+    <div className="bg-white">
+      <section className="bg-sand-light py-14 sm:py-20">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+          <div className="lg:col-span-6">
+            <span className="text-xs font-semibold uppercase tracking-widest text-herbal">
+              About HolisticIndi
+            </span>
+            <h1 className="mt-2 font-display text-4xl font-semibold text-pine sm:text-5xl">
+              Rooted in Nature. Designed for Modern Life.
+            </h1>
+            <p className="mt-4 text-base leading-relaxed text-[#4B4843]">
+              HolisticIndi was created to make authentic Ayurvedic wisdom, personalized nutrition, and mindful yoga accessible from anywhere—without confusing jargon or extreme routines.
+            </p>
+
+            <ul className="mt-6 space-y-3 text-sm text-[#3A3835]">
+              {pillars.map((item) => (
+                <li key={item} className="flex items-start gap-2.5">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-herbal" aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link
+                to="/book"
+                className="inline-flex items-center gap-2 rounded-full bg-herbal px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-herbal-hover"
+              >
+                <span>Join Us — Free Consult</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <Link
+                to="/programs"
+                className="inline-flex items-center rounded-full border border-pine/25 px-6 py-3.5 text-sm font-semibold text-pine transition hover:bg-pine/5"
+              >
+                Explore Programs
+              </Link>
+            </div>
+          </div>
+
+          <div className="relative lg:col-span-6">
+            <img
+              src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&w=1200&q=80"
+              alt="Calm indoor wellness sanctuary with natural plants"
+              className="h-80 w-full rounded-3xl object-cover shadow-md sm:h-[26rem]"
+            />
+            <div className="mt-4 rounded-2xl border border-pine/10 bg-white p-5 shadow-md sm:absolute sm:-bottom-6 sm:left-6 sm:right-6 sm:mt-0">
+              <p className="text-sm italic text-[#3A3835]">
+                &ldquo;True wellness is built through small, steady daily choices that respect your body&apos;s natural rhythm.&rdquo;
+              </p>
+              <p className="mt-2 text-xs font-semibold uppercase tracking-wider text-herbal">
+                — HolisticIndi Wellness Team
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-22 lg:px-8">
+        <div className="mx-auto max-w-2xl text-center">
+          <span className="text-xs font-semibold uppercase tracking-widest text-herbal">
+            Our Specialists
+          </span>
+          <h2 className="mt-2 font-display text-3xl font-semibold text-pine sm:text-4xl">
+            Meet Your Wellness Team
+          </h2>
+        </div>
+
+        <div className="mt-10 grid gap-6 md:grid-cols-3">
+          {practitioners.map((person, idx) => {
+            const Icons = [Leaf, HeartHandshake, Award];
+            const Icon = Icons[idx % Icons.length];
+            return (
+              <div
+                key={person.name}
+                className="rounded-2xl border border-pine/10 bg-sage/50 p-6"
+              >
+                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-mint text-pine">
+                  <Icon className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <h3 className="mt-4 font-display text-xl font-semibold text-pine">
+                  {person.name}
+                </h3>
+                <p className="text-xs font-semibold uppercase tracking-wider text-herbal">
+                  {person.role}
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-[#55524D]">
+                  {person.bio}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+    </div>
+  );
+}
