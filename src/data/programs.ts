@@ -101,13 +101,13 @@ export const programs: ProgramItem[] = [
       'Combined nutrition + yoga + breathwork plan',
       'Sleep hygiene & circadian rhythm reset',
       'Stress resilience & mindfulness practices',
-      'Dedicated wellness team check-ins',
+      'Dedicated 1-on-1 progress check-ins',
       'Progress tracking & habit milestones',
     ],
     whoIsItFor: [
       'People ready for a structured, root-cause lifestyle reset',
       'Clients balancing multiple goals: energy, weight, stress, and digestion',
-      'Anyone wanting one coordinated team instead of fragmented advice',
+      'Anyone wanting one coordinated plan instead of fragmented advice',
     ],
     weeklyStructure: [
       { phase: 'Discovery', detail: 'Deep-dive intake covering sleep, stress, diet, and movement.' },
@@ -192,7 +192,7 @@ export const whyChooseItems = [
   },
   {
     title: '100% Online Consultations',
-    description: 'Connect with our wellness specialists from home across the USA and worldwide.',
+    description: 'Connect from the comfort of home across the USA and worldwide.',
     icon: 'laptop',
   },
   {
@@ -201,8 +201,8 @@ export const whyChooseItems = [
     icon: 'compass',
   },
   {
-    title: 'Dedicated Wellness Team',
-    description: 'Work with compassionate practitioners who listen closely and adapt your plan as you grow.',
+    title: 'Dedicated 1-on-1 Guidance',
+    description: 'Receive attentive, personalized support that adapts as your habits and energy grow.',
     icon: 'heart',
   },
   {

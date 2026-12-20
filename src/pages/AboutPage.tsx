@@ -8,21 +8,24 @@ const pillars = [
   'Ongoing 1-on-1 check-ins so healthy habits actually stick long-term',
 ];
 
-const practitioners = [
+const approachPillars = [
   {
-    name: 'Dr. Ananya Sharma, BAMS',
-    role: 'Lead Ayurveda & Lifestyle Consultant',
-    bio: 'Specializes in digestive health, metabolic balance, and sustainable Dinacharya routines.',
+    title: 'Ayurvedic Daily Balance',
+    subtitle: 'Dinacharya & Rhythm',
+    description:
+      'Align meals, sleep, and daily routines with your natural constitution for steadier energy and calmer digestion.',
   },
   {
-    name: 'Meera Patel, RYT-500',
-    role: 'Therapeutic Yoga & Pranayama Lead',
-    bio: 'Guides restorative 1-on-1 yoga sessions focused on stress resilience, mobility, and breath.',
+    title: 'Mindful Whole-Food Nutrition',
+    subtitle: 'Practical Meal Frameworks',
+    description:
+      'Clean, anti-inflammatory nutrition tailored around your cultural foods, kitchen schedule, and organ-support goals.',
   },
   {
-    name: 'Rohan Nair, MS Nutrition',
-    role: 'Holistic Nutrition Coach',
-    bio: 'Designs practical whole-food meal frameworks for kidney, liver, and everyday vitality.',
+    title: 'Restorative Yoga & Breathwork',
+    subtitle: 'Gentle Movement',
+    description:
+      'Accessible online postures and Pranayama breathing practices designed to ease tension, improve mobility, and support recovery.',
   },
 ];
 
@@ -79,7 +82,7 @@ export function AboutPage() {
                 &ldquo;True wellness is built through small, steady daily choices that respect your body&apos;s natural rhythm.&rdquo;
               </p>
               <p className="mt-2 text-xs font-semibold uppercase tracking-wider text-herbal">
-                — HolisticIndi Wellness Team
+                — HolisticIndi Philosophy
               </p>
             </div>
           </div>
@@ -89,33 +92,33 @@ export function AboutPage() {
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-22 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <span className="text-xs font-semibold uppercase tracking-widest text-herbal">
-            Our Specialists
+            Our Approach
           </span>
           <h2 className="mt-2 font-display text-3xl font-semibold text-pine sm:text-4xl">
-            Meet Your Wellness Team
+            Three Pillars of Whole-Body Wellness
           </h2>
         </div>
 
         <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {practitioners.map((person, idx) => {
+          {approachPillars.map((pillar, idx) => {
             const Icons = [Leaf, HeartHandshake, Award];
             const Icon = Icons[idx % Icons.length];
             return (
               <div
-                key={person.name}
+                key={pillar.title}
                 className="rounded-2xl border border-pine/10 bg-sage/50 p-6"
               >
                 <span className="flex h-11 w-11 items-center justify-center rounded-full bg-mint text-pine">
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <h3 className="mt-4 font-display text-xl font-semibold text-pine">
-                  {person.name}
+                  {pillar.title}
                 </h3>
                 <p className="text-xs font-semibold uppercase tracking-wider text-herbal">
-                  {person.role}
+                  {pillar.subtitle}
                 </p>
                 <p className="mt-3 text-sm leading-relaxed text-[#55524D]">
-                  {person.bio}
+                  {pillar.description}
                 </p>
               </div>
             );
