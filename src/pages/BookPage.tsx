@@ -1,6 +1,7 @@
 import { Calendar, CheckCircle2, Clock, Mail, Sparkles } from 'lucide-react';
 import { type FormEvent, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { PhysicianBadge } from '../components/PhysicianBadge';
 import { programs } from '../data/programs';
 import { buildMailtoUrl, siteConfig } from '../data/siteConfig';
 
@@ -85,6 +86,16 @@ export function BookPage() {
           onSubmit={handleSubmit}
           className="mt-10 space-y-8 rounded-3xl border border-pine/10 bg-white p-6 shadow-sm sm:p-10"
         >
+          <div className="flex items-center gap-3.5 rounded-2xl border border-pine/10 bg-sage/60 p-4">
+            <PhysicianBadge size="sm" />
+            <div className="text-xs leading-relaxed text-[#4B4843] sm:text-sm">
+              <span className="font-semibold text-pine">
+                {siteConfig.leadPhysician.name}
+              </span>{' '}
+              — {siteConfig.leadPhysician.title} ({siteConfig.leadPhysician.experience})
+            </div>
+          </div>
+
           {/* Step 1: Program */}
           <div>
             <h2 className="font-display text-lg font-semibold text-pine">

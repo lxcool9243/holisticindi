@@ -1,7 +1,9 @@
 import { ArrowLeft, ArrowRight, CheckCircle2, Clock, Video } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
+import { PhysicianBadge } from '../components/PhysicianBadge';
 import { ProgramIcon } from '../components/ProgramIcon';
 import { programs } from '../data/programs';
+import { siteConfig } from '../data/siteConfig';
 
 export function ProgramDetailPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -77,6 +79,21 @@ export function ProgramDetailPage() {
               >
                 Ask a Question
               </Link>
+            </div>
+
+            <div className="mt-6 flex items-center gap-3 rounded-2xl border border-pine/10 bg-white/80 p-3.5 sm:max-w-lg">
+              <PhysicianBadge size="sm" />
+              <div className="text-xs leading-snug text-[#4B4843]">
+                <p className="font-semibold text-pine">
+                  Guided by {siteConfig.leadPhysician.name}
+                </p>
+                <p>
+                  {siteConfig.leadPhysician.experience} •{' '}
+                  <Link to="/about" className="font-medium text-herbal underline">
+                    Learn more
+                  </Link>
+                </p>
+              </div>
             </div>
           </div>
 

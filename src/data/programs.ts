@@ -201,8 +201,9 @@ export const whyChooseItems = [
     icon: 'compass',
   },
   {
-    title: 'Dedicated 1-on-1 Guidance',
-    description: 'Receive attentive, personalized support that adapts as your habits and energy grow.',
+    title: '26+ Years Ayurvedic Experience',
+    description:
+      'Programs guided by Dr. Vijay Kumar Gupta—bringing over 26 years of Ayurvedic practice to your personalized plan.',
     icon: 'heart',
   },
   {

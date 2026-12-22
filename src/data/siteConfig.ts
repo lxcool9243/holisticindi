@@ -5,6 +5,19 @@ export const siteConfig = {
   websiteUrl: 'https://holisticindi.com',
   copyrightYear: 2026,
   consultationNote: '100% Online Consultations • USA & Global',
+  leadPhysician: {
+    name: 'Dr. Vijay Kumar Gupta',
+    initials: 'VG',
+    title: 'Lead Ayurveda Physician',
+    experience: '26+ Years Practicing Ayurveda',
+    summary:
+      'With over 26 years of clinical experience in classical Ayurveda, Dr. Vijay Kumar Gupta guides personalized diet, lifestyle, and organ-supportive wellness plans tailored to each individual’s constitution and daily rhythm.',
+    focusAreas: [
+      'Classical Ayurvedic Lifestyle & Dinacharya',
+      'Kidney & Liver Supportive Wellness Guidance',
+      'Digestive Balance & Personalized Nutrition',
+    ],
+  },
   navLinks: [
     { label: 'Home', to: '/' },
     { label: 'Programs', to: '/programs' },

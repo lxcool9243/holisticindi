@@ -74,6 +74,10 @@ export function HeroSection() {
               <CheckCircle2 className="h-4 w-4 text-emerald-300" aria-hidden="true" />
               Live online sessions
             </span>
+            <span className="inline-flex items-center gap-1.5">
+              <CheckCircle2 className="h-4 w-4 text-emerald-300" aria-hidden="true" />
+              Led by Dr. Vijay Kumar Gupta (26+ yrs Ayurveda)
+            </span>
           </div>
         </div>
 
