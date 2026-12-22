@@ -1,6 +1,8 @@
 import { ArrowRight, CheckCircle2, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { programs } from '../../data/programs';
+import { siteConfig } from '../../data/siteConfig';
+import { PhysicianBadge } from '../PhysicianBadge';
 import { ProgramIcon } from '../ProgramIcon';
 
 export function HeroSection() {
@@ -45,6 +47,21 @@ export function HeroSection() {
             Thoughtful, 100% online guidance uniting Ayurvedic principles, personalized whole-food nutrition, and restorative yoga—tailored to your body and daily rhythm.
           </p>
 
+          <Link
+            to="/about"
+            className="inline-flex items-center gap-3.5 rounded-2xl border border-white/15 bg-white/10 px-4 py-3 backdrop-blur-sm transition hover:border-sand/40 hover:bg-white/15"
+          >
+            <PhysicianBadge size="sm" />
+            <div className="text-left leading-snug">
+              <p className="text-sm font-semibold text-white">
+                {siteConfig.leadPhysician.name}
+              </p>
+              <p className="text-xs text-sand/85">
+                {siteConfig.leadPhysician.title} • {siteConfig.leadPhysician.experience}
+              </p>
+            </div>
+          </Link>
+
           <div className="flex flex-wrap items-center gap-4 pt-1">
             <Link
               to="/book"
@@ -73,10 +90,6 @@ export function HeroSection() {
             <span className="inline-flex items-center gap-1.5">
               <CheckCircle2 className="h-4 w-4 text-emerald-300" aria-hidden="true" />
               Live online sessions
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <CheckCircle2 className="h-4 w-4 text-emerald-300" aria-hidden="true" />
-              Led by Dr. Vijay Kumar Gupta (26+ yrs Ayurveda)
             </span>
           </div>
         </div>
