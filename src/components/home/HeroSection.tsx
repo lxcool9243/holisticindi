@@ -33,20 +33,7 @@ export function HeroSection() {
 
       <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-12 lg:px-8 lg:py-28">
         {/* Left copy */}
-        <div className="space-y-6 lg:col-span-7">
-          <div className="inline-flex items-center gap-2 rounded-full border border-sand/30 bg-white/10 px-4 py-1.5 text-xs font-medium tracking-wide text-sand backdrop-blur-sm">
-            <Sparkles className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
-            <span>Natural Wellness • Ayurveda • Personalized Nutrition • Online Yoga</span>
-          </div>
-
-          <h1 className="font-display text-4xl font-semibold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-[3.4rem]">
-            Holistic Wellness Programs for Kidney, Liver &amp; Whole-Body Health
-          </h1>
-
-          <p className="max-w-xl text-base leading-relaxed text-sand/90 sm:text-lg">
-            Thoughtful, 100% online guidance uniting Ayurvedic principles, personalized whole-food nutrition, and restorative yoga—tailored to your body and daily rhythm.
-          </p>
-
+        <div className="flex flex-col items-start gap-6 lg:col-span-7">
           <Link
             to="/about"
             className="inline-flex items-center gap-3.5 rounded-2xl border border-white/15 bg-white/10 px-4 py-3 backdrop-blur-sm transition hover:border-sand/40 hover:bg-white/15"
@@ -61,6 +48,19 @@ export function HeroSection() {
               </p>
             </div>
           </Link>
+
+          <div className="inline-flex items-center gap-2 rounded-full border border-sand/30 bg-white/10 px-4 py-1.5 text-xs font-medium tracking-wide text-sand backdrop-blur-sm">
+            <Sparkles className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
+            <span>Natural Wellness • Ayurveda • Personalized Nutrition • Online Yoga</span>
+          </div>
+
+          <h1 className="font-display text-4xl font-semibold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-[3.4rem]">
+            Holistic Wellness Programs for Kidney, Liver &amp; Whole-Body Health
+          </h1>
+
+          <p className="max-w-xl text-base leading-relaxed text-sand/90 sm:text-lg">
+            Thoughtful, 100% online guidance uniting Ayurvedic principles, personalized whole-food nutrition, and restorative yoga—tailored to your body and daily rhythm.
+          </p>
 
           <div className="flex flex-wrap items-center gap-4 pt-1">
             <Link
