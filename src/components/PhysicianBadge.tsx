@@ -16,17 +16,14 @@ export function PhysicianBadge({ size = 'lg' }: PhysicianBadgeProps) {
       aria-hidden="true"
     >
       <div
-        className={`absolute inset-1 rounded-full border border-sand/30 ${
-          isLarge ? '' : 'inset-0.5'
-        }`}
-      />
-      <span
-        className={`font-display font-semibold tracking-tight text-white ${
-          isLarge ? 'text-2xl' : 'text-sm'
-        }`}
+        className={`relative h-full w-full overflow-hidden rounded-full border border-sand/30`}
       >
-        {siteConfig.leadPhysician.initials}
-      </span>
+        <img
+          src={siteConfig.leadPhysician.imageUrl}
+          alt={siteConfig.leadPhysician.name}
+          className="h-full w-full object-cover object-top"
+        />
+      </div>
       <span
         className={`absolute flex items-center justify-center rounded-full bg-herbal text-white shadow ${
           isLarge ? '-right-1 -bottom-1 h-8 w-8' : '-right-0.5 -bottom-0.5 h-4 w-4'

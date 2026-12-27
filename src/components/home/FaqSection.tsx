@@ -1,13 +1,12 @@
 import { Minus, Plus } from 'lucide-react';
 import { useState } from 'react';
-import { type FaqItem, faqItems } from '../../data/programs';
+import { type FaqItem, faqItems } from '../../data/siteContent';
 
 const categories: ('All' | FaqItem['category'])[] = [
   'All',
   'Consultations',
-  'Diet Plans',
-  'Yoga',
-  'Programs',
+  'Treatments',
+  'Diet & Yoga',
 ];
 
 export function FaqSection() {

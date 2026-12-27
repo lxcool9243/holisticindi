@@ -3,11 +3,11 @@ import { Layout } from './components/Layout';
 import { AboutPage } from './pages/AboutPage';
 import { BookPage } from './pages/BookPage';
 import { ContactPage } from './pages/ContactPage';
+import { DiseaseDetailPage } from './pages/DiseaseDetailPage';
+import { DiseasesPage } from './pages/DiseasesPage';
 import { HomePage } from './pages/HomePage';
 import { LegalPage } from './pages/LegalPage';
 import { NotFoundPage } from './pages/NotFoundPage';
-import { ProgramDetailPage } from './pages/ProgramDetailPage';
-import { ProgramsPage } from './pages/ProgramsPage';
 
 export function App() {
   return (
@@ -15,8 +15,8 @@ export function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<HomePage />} />
-          <Route path="programs" element={<ProgramsPage />} />
-          <Route path="programs/:slug" element={<ProgramDetailPage />} />
+          <Route path="diseases" element={<DiseasesPage />} />
+          <Route path="diseases/:slug" element={<DiseaseDetailPage />} />
           <Route path="about" element={<AboutPage />} />
           <Route path="book" element={<BookPage />} />
           <Route path="contact" element={<ContactPage />} />

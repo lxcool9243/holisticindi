@@ -1,4 +1,4 @@
-import { Globe, Mail, Menu, X } from 'lucide-react';
+import { Globe, Mail, MapPin, Menu, Phone, X } from 'lucide-react';
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { siteConfig } from '../data/siteConfig';
@@ -12,13 +12,22 @@ export function Header() {
       {/* Top utility micro-bar */}
       <div className="hidden border-b border-pine/10 bg-pine text-xs text-sand/90 sm:block">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-1.5 sm:px-6 lg:px-8">
-          <a
-            href={`mailto:${siteConfig.email}`}
-            className="inline-flex items-center gap-1.5 transition hover:text-white"
-          >
-            <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{siteConfig.email}</span>
-          </a>
+          <div className="flex items-center gap-5">
+            <a
+              href={`mailto:${siteConfig.email}`}
+              className="inline-flex items-center gap-1.5 transition hover:text-white"
+            >
+              <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{siteConfig.email}</span>
+            </a>
+            <a
+              href={siteConfig.phoneHref}
+              className="inline-flex items-center gap-1.5 transition hover:text-white"
+            >
+              <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{siteConfig.phone}</span>
+            </a>
+          </div>
           <span className="inline-flex items-center gap-1.5">
             <Globe className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{siteConfig.consultationNote}</span>
@@ -103,6 +112,17 @@ export function Header() {
               <Mail className="h-4 w-4" aria-hidden="true" />
               {siteConfig.email}
             </a>
+            <a
+              href={siteConfig.phoneHref}
+              className="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-pine"
+            >
+              <Phone className="h-4 w-4" aria-hidden="true" />
+              {siteConfig.phone}
+            </a>
+            <span className="inline-flex items-center gap-2 px-3 py-1 text-xs text-[#55524D]">
+              <MapPin className="h-3.5 w-3.5 shrink-0 text-pine" aria-hidden="true" />
+              {siteConfig.address}
+            </span>
             <Link
               to="/book"
               onClick={() => setMobileOpen(false)}

@@ -1,10 +1,12 @@
-import { CheckCircle2, Globe, Mail, Send } from 'lucide-react';
+import { CheckCircle2, Globe, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { type FormEvent, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { diseases } from '../data/diseases';
 import { buildMailtoUrl, siteConfig } from '../data/siteConfig';
 
 export function ContactPage() {
   const [name, setName] = useState('');
+  const [mobile, setMobile] = useState('');
   const [email, setEmail] = useState('');
   const [topic, setTopic] = useState('General Inquiry');
   const [message, setMessage] = useState('');
@@ -12,11 +14,11 @@ export function ContactPage() {
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!name.trim() || !email.trim() || !message.trim()) return;
+    if (!name.trim() || !mobile.trim() || !email.trim() || !message.trim()) return;
 
     const mailto = buildMailtoUrl(
       `${topic} — HolisticIndi Contact`,
-      `Name: ${name.trim()}\nEmail: ${email.trim()}\nTopic: ${topic}\n\nMessage:\n${message.trim()}`
+      `Name: ${name.trim()}\nMobile Number: ${mobile.trim()}\nEmail: ${email.trim()}\nTopic: ${topic}\n\nMessage:\n${message.trim()}`
     );
     window.location.href = mailto;
     setSent(true);
@@ -33,11 +35,40 @@ export function ContactPage() {
             Contact HolisticIndi
           </h1>
           <p className="mt-3 text-base text-[#55524D]">
-            Have questions about our Kidney, Liver, Yoga, or Nutrition programs? Reach out anytime by email.
+            Have questions about Kidney Disease, Liver Disorders, Diabetes, PCOD, Arthritis, or other conditions? Reach out anytime.
           </p>
         </div>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
+        <div className="mt-10 grid gap-5 md:grid-cols-2">
+          <div className="flex items-start gap-4 rounded-2xl border border-pine/10 bg-white p-6 shadow-sm">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-mint text-pine">
+              <MapPin className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <div>
+              <h2 className="font-display text-xl font-semibold text-pine">Clinic Address</h2>
+              <p className="mt-1 text-sm font-medium text-herbal">{siteConfig.address}</p>
+              <p className="mt-1 text-xs text-[#615D57]">
+                In-clinic visits &amp; consultations available.
+              </p>
+            </div>
+          </div>
+
+          <a
+            href={siteConfig.phoneHref}
+            className="flex items-start gap-4 rounded-2xl border border-pine/10 bg-white p-6 shadow-sm transition hover:border-pine/30"
+          >
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-mint text-pine">
+              <Phone className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <div>
+              <h2 className="font-display text-xl font-semibold text-pine">On-Call Consultation</h2>
+              <p className="mt-1 text-sm font-semibold text-herbal">{siteConfig.phone}</p>
+              <p className="mt-1 text-xs text-[#615D57]">
+                Call directly for quick guidance and appointment booking.
+              </p>
+            </div>
+          </a>
+
           <a
             href={`mailto:${siteConfig.email}`}
             className="flex items-start gap-4 rounded-2xl border border-pine/10 bg-white p-6 shadow-sm transition hover:border-pine/30"
@@ -82,7 +113,7 @@ export function ContactPage() {
           <h2 className="font-display text-2xl font-semibold text-pine">
             Send a Message
           </h2>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-3">
             <div>
               <label htmlFor="contact-name" className="block text-xs font-semibold uppercase tracking-wider text-[#55524D]">
                 Your Name *
@@ -94,6 +125,23 @@ export function ContactPage() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Full name"
+                className="mt-1.5 w-full rounded-xl border border-pine/20 px-3.5 py-2.5 text-sm focus:border-pine focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="contact-mobile" className="block text-xs font-semibold uppercase tracking-wider text-[#55524D]">
+                Mobile Number *
+              </label>
+              <input
+                id="contact-mobile"
+                type="tel"
+                inputMode="tel"
+                autoComplete="tel"
+                required
+                value={mobile}
+                onChange={(e) => setMobile(e.target.value)}
+                placeholder="+91 98765 43210"
                 className="mt-1.5 w-full rounded-xl border border-pine/20 px-3.5 py-2.5 text-sm focus:border-pine focus:outline-none"
               />
             </div>
@@ -125,10 +173,11 @@ export function ContactPage() {
               className="mt-1.5 w-full rounded-xl border border-pine/20 bg-white px-3.5 py-2.5 text-sm focus:border-pine focus:outline-none"
             >
               <option>General Inquiry</option>
-              <option>Kidney Wellness Program</option>
-              <option>Liver Wellness Program</option>
-              <option>Online Yoga Classes</option>
-              <option>Personalized Diet Plan</option>
+              {diseases.map((disease) => (
+                <option key={disease.slug} value={disease.name}>
+                  {disease.name}
+                </option>
+              ))}
             </select>
           </div>
 

@@ -2,12 +2,16 @@ export const siteConfig = {
   brandName: 'HolisticIndi',
   tagline: 'Yoga • Diet • Natural Remedies',
   email: 'info@holisticindi.com',
+  phone: '+91-9717748093',
+  phoneHref: 'tel:+919717748093',
+  address: 'Conductor Colony, Burari, Delhi 110084',
   websiteUrl: 'https://holisticindi.com',
   copyrightYear: 2026,
-  consultationNote: '100% Online Consultations • USA & Global',
+  consultationNote: 'Online & In-Clinic • Burari, Delhi',
   leadPhysician: {
     name: 'Dr. Vijay Kumar Gupta',
     initials: 'VG',
+    imageUrl: '/images/dr-vijay-kumar-gupta.png',
     title: 'Lead Ayurveda Physician',
     experience: '26+ Years Practicing Ayurveda',
     summary:
@@ -20,7 +24,7 @@ export const siteConfig = {
   },
   navLinks: [
     { label: 'Home', to: '/' },
-    { label: 'Programs', to: '/programs' },
+    { label: 'Treatments', to: '/diseases' },
     { label: 'About', to: '/about' },
     { label: 'Book Consultation', to: '/book' },
     { label: 'Contact', to: '/contact' },
@@ -29,11 +33,6 @@ export const siteConfig = {
     { label: 'Privacy Policy', to: '/privacy-policy' },
     { label: 'Disclaimer', to: '/disclaimer' },
     { label: 'Terms & Conditions', to: '/terms-and-conditions' },
-  ],
-  socials: [
-    { label: 'Instagram', href: 'https://instagram.com' },
-    { label: 'Facebook', href: 'https://facebook.com' },
-    { label: 'YouTube', href: 'https://youtube.com' },
   ],
   disclaimer:
     'The wellness programs, yoga sessions, and nutritional guidance offered by HolisticIndi are intended for educational and lifestyle support purposes only. They are not a substitute for professional medical diagnosis, treatment, or emergency care. Always consult your physician or qualified healthcare provider before making changes to your diet, exercise routine, or health regimen.',

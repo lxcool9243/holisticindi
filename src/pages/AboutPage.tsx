@@ -1,4 +1,4 @@
-import { ArrowRight, Award, CheckCircle2, HeartHandshake, Leaf } from 'lucide-react';
+import { ArrowRight, Award, CheckCircle2, HeartHandshake, Leaf, MapPin, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { PhysicianBadge } from '../components/PhysicianBadge';
 import { siteConfig } from '../data/siteConfig';
@@ -65,10 +65,10 @@ export function AboutPage() {
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
-                to="/programs"
+                to="/diseases"
                 className="inline-flex items-center rounded-full border border-pine/25 px-6 py-3.5 text-sm font-semibold text-pine transition hover:bg-pine/5"
               >
-                Explore Programs
+                Explore Treatments
               </Link>
             </div>
           </div>
@@ -125,13 +125,26 @@ export function AboutPage() {
                   </li>
                 ))}
               </ul>
-              <Link
-                to="/book"
-                className="inline-flex items-center gap-2 rounded-full bg-herbal px-6 py-3 text-sm font-semibold text-white transition hover:bg-herbal-hover"
-              >
-                <span>Schedule Consultation</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
+              <div className="flex items-start gap-2 text-xs text-[#55524D]">
+                <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-herbal" aria-hidden="true" />
+                <span>{siteConfig.address}</span>
+              </div>
+              <div className="flex flex-wrap gap-2.5">
+                <Link
+                  to="/book"
+                  className="inline-flex items-center gap-2 rounded-full bg-herbal px-6 py-3 text-sm font-semibold text-white transition hover:bg-herbal-hover"
+                >
+                  <span>Schedule Consultation</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+                <a
+                  href={siteConfig.phoneHref}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-pine/25 px-5 py-3 text-sm font-semibold text-pine transition hover:bg-pine/5"
+                >
+                  <Phone className="h-4 w-4 text-herbal" aria-hidden="true" />
+                  <span>{siteConfig.phone}</span>
+                </a>
+              </div>
             </div>
           </div>
         </div>

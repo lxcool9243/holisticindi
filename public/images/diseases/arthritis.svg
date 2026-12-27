@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="400" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8F5EE"/>
+      <stop offset="100%" stop-color="#E6F2E8"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <circle cx="200" cy="150" r="108" fill="#1B4D3E" fill-opacity="0.06"/>
+  <!-- Joint Articulation -->
+  <path d="M174 72v54c0 12 10 20 26 20s26-8 26-20V72" stroke="#1B4D3E" stroke-width="18" stroke-linecap="round"/>
+  <path d="M174 228v-54c0-12 10-20 26-20s26 8 26 20v54" stroke="#2E7D32" stroke-width="18" stroke-linecap="round"/>
+  <!-- Soothing Warmth Rings -->
+  <circle cx="200" cy="150" r="24" stroke="#D99B26" stroke-width="4" stroke-dasharray="6 6"/>
+  <circle cx="200" cy="150" r="42" stroke="#D99B26" stroke-width="3" opacity="0.5"/>
+</svg>

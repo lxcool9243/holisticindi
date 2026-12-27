@@ -1,4 +1,4 @@
-import { howItWorksSteps } from '../../data/programs';
+import { howItWorksSteps } from '../../data/siteContent';
 
 export function HowItWorksSection() {
   return (

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="400" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8F5EE"/>
+      <stop offset="100%" stop-color="#E6F2E8"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <circle cx="200" cy="150" r="108" fill="#1B4D3E" fill-opacity="0.06"/>
+  <!-- Soothing Skin Layers -->
+  <path d="M110 176c30-14 60 14 90 0s60 14 90 0" stroke="#1B4D3E" stroke-width="8" stroke-linecap="round"/>
+  <path d="M110 204c30-14 60 14 90 0s60 14 90 0" stroke="#2E7D32" stroke-width="6" stroke-linecap="round" opacity="0.7"/>
+  <!-- Neem / Aloe Botanical Sprig -->
+  <path d="M200 164V84" stroke="#1B4D3E" stroke-width="4" stroke-linecap="round"/>
+  <path d="M200 110c-22-14-38-12-46 2 14 14 30 14 46-2z" fill="#2E7D32"/>
+  <path d="M200 110c22-14 38-12 46 2-14 14-30 14-46-2z" fill="#2E7D32"/>
+  <path d="M200 138c-24-12-40-8-46 6 16 12 32 10 46-6z" fill="#1B4D3E"/>
+  <path d="M200 138c24-12 40-8 46 6-16 12-32 10-46-6z" fill="#1B4D3E"/>
+  <circle cx="200" cy="78" r="8" fill="#D99B26"/>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="400" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8F5EE"/>
+      <stop offset="100%" stop-color="#E6F2E8"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <circle cx="200" cy="150" r="108" fill="#1B4D3E" fill-opacity="0.06"/>
+  <!-- Balance / Metabolic Drop -->
+  <path d="M200 72c28 38 48 68 48 94a48 48 0 1 1-96 0c0-26 20-56 48-94z" fill="#1B4D3E"/>
+  <path d="M200 108c16 22 28 40 28 56a28 28 0 1 1-56 0c0-16 12-34 28-56z" fill="#2E7D32"/>
+  <!-- Equilibrium Wave -->
+  <path d="M132 184c20-16 40 16 68 0s48 16 68 0" stroke="#D99B26" stroke-width="5" stroke-linecap="round"/>
+  <!-- Botanical Leaf -->
+  <path d="M236 106c14-16 34-20 48-12-4 18-22 30-48 12z" fill="#2E7D32"/>
+</svg>

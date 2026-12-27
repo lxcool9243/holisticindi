@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="400" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8F5EE"/>
+      <stop offset="100%" stop-color="#E6F2E8"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <circle cx="200" cy="150" r="108" fill="#1B4D3E" fill-opacity="0.06"/>
+  <!-- Lotus / Hormonal Harmony -->
+  <path d="M200 84c18 26 24 52 24 76 0 18-10 32-24 40-14-8-24-22-24-40 0-24 6-50 24-76z" fill="#1B4D3E"/>
+  <path d="M174 176c-30-10-50-32-56-58 26 4 48 20 58 46" fill="#2E7D32" opacity="0.88"/>
+  <path d="M226 176c30-10 50-32 56-58-26 4-48 20-58 46" fill="#2E7D32" opacity="0.88"/>
+  <path d="M158 194c-26 4-46-4-62-20 22-8 44-4 62 12" fill="#D99B26" opacity="0.85"/>
+  <path d="M242 194c26 4 46-4 62-20-22-8-44-4-62 12" fill="#D99B26" opacity="0.85"/>
+  <circle cx="200" cy="212" r="10" fill="#1B4D3E"/>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="400" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8F5EE"/>
+      <stop offset="100%" stop-color="#E6F2E8"/>
+    </linearGradient>
+    <linearGradient id="liver" x1="110" y1="90" x2="290" y2="210" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1B4D3E"/>
+      <stop offset="100%" stop-color="#2E7D32"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <circle cx="200" cy="150" r="108" fill="#1B4D3E" fill-opacity="0.06"/>
+  <!-- Liver Silhouette -->
+  <path d="M110 135c0-32 34-52 84-52 46 0 96 14 96 42 0 18-16 30-42 36-22 5-38 22-56 34-22 14-54 14-70-2-8-8-12-26-12-58z" fill="url(#liver)"/>
+  <path d="M204 86v68" stroke="#E8DFD1" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+  <!-- Herbal Turmeric / Botanical Accent -->
+  <circle cx="255" cy="195" r="26" fill="#D99B26" fill-opacity="0.22"/>
+  <path d="M236 206c14-24 38-34 56-30-6 22-26 38-56 30z" fill="#2E7D32"/>
+  <path d="M236 206c16-10 34-18 50-24" stroke="#E8DFD1" stroke-width="2" stroke-linecap="round"/>
+</svg>

@@ -1,6 +1,6 @@
 import { ChevronLeft, ChevronRight, Star } from 'lucide-react';
 import { useState } from 'react';
-import { testimonials } from '../../data/programs';
+import { testimonials } from '../../data/siteContent';
 
 export function TestimonialsSection() {
   const [activeIndex, setActiveIndex] = useState(0);

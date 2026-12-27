@@ -1,27 +1,10 @@
-import { ArrowRight, CheckCircle2, Mail } from 'lucide-react';
-import { type FormEvent, useState } from 'react';
+import { Mail, MapPin, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { programs } from '../data/programs';
-import { buildMailtoUrl, siteConfig } from '../data/siteConfig';
+import { diseases } from '../data/diseases';
+import { siteConfig } from '../data/siteConfig';
 import { BrandLogo } from './BrandLogo';
 
 export function Footer() {
-  const [newsletterEmail, setNewsletterEmail] = useState('');
-  const [subscribed, setSubscribed] = useState(false);
-
-  const handleSubscribe = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    if (!newsletterEmail.trim()) return;
-
-    const mailto = buildMailtoUrl(
-      'Newsletter Subscription — HolisticIndi',
-      `Please subscribe me to HolisticIndi wellness updates.\n\nEmail: ${newsletterEmail.trim()}`
-    );
-    window.location.href = mailto;
-    setSubscribed(true);
-    setNewsletterEmail('');
-  };
-
   return (
     <footer className="bg-charcoal text-[#D6CFC7]">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
@@ -34,19 +17,6 @@ export function Footer() {
             <p className="text-sm leading-relaxed text-[#B9B0A6]">
               Personalized Ayurveda, mindful nutrition, and therapeutic online yoga—supporting kidney, liver, and whole-body vitality.
             </p>
-            <div className="flex flex-wrap gap-3 pt-1">
-              {siteConfig.socials.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="rounded-full border border-white/15 px-3 py-1 text-xs font-medium text-sand transition hover:border-sand hover:text-white"
-                >
-                  {social.label}
-                </a>
-              ))}
-            </div>
           </div>
 
           {/* Col 2: Quick Links */}
@@ -63,61 +33,48 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Col 3: Programs */}
+          {/* Col 3: Treatments */}
           <div>
-            <h3 className="font-display text-base font-semibold text-white">Programs</h3>
+            <h3 className="font-display text-base font-semibold text-white">Treatments</h3>
             <ul className="mt-4 space-y-2.5 text-sm">
-              {programs.map((program) => (
-                <li key={program.slug}>
-                  <Link to={`/programs/${program.slug}`} className="transition hover:text-white">
-                    {program.shortTitle}
+              {diseases.slice(0, 6).map((disease) => (
+                <li key={disease.slug}>
+                  <Link to={`/diseases/${disease.slug}`} className="transition hover:text-white">
+                    {disease.name}
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link to="/diseases" className="font-medium text-sand transition hover:text-white">
+                  View All Treatments →
+                </Link>
+              </li>
             </ul>
           </div>
 
-          {/* Col 4: Contact & Newsletter */}
+          {/* Col 4: Contact & Clinic */}
           <div>
             <h3 className="font-display text-base font-semibold text-white">Stay Connected</h3>
-            <a
-              href={`mailto:${siteConfig.email}`}
-              className="mt-4 inline-flex items-center gap-2 text-sm text-sand transition hover:text-white"
-            >
-              <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>{siteConfig.email}</span>
-            </a>
-
-            <form onSubmit={handleSubscribe} className="mt-5 space-y-2.5">
-              <label htmlFor="footer-newsletter" className="block text-xs font-medium uppercase tracking-wider text-[#B9B0A6]">
-                Wellness Newsletter
-              </label>
-              <input
-                id="footer-newsletter"
-                type="email"
-                required
-                value={newsletterEmail}
-                onChange={(e) => {
-                  setNewsletterEmail(e.target.value);
-                  if (subscribed) setSubscribed(false);
-                }}
-                placeholder="you@example.com"
-                className="w-full rounded-lg border border-white/15 bg-white/5 px-3.5 py-2.5 text-sm text-white placeholder-[#9B9188] focus:border-sand focus:outline-none"
-              />
-              <button
-                type="submit"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-herbal px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-herbal-hover"
+            <div className="mt-4 flex flex-col gap-2.5">
+              <a
+                href={`mailto:${siteConfig.email}`}
+                className="inline-flex items-center gap-2 text-sm text-sand transition hover:text-white"
               >
-                <span>Subscribe</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </button>
-              {subscribed && (
-                <p className="inline-flex items-center gap-1.5 text-xs text-emerald-300">
-                  <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                  Email draft opened to complete your subscription.
-                </p>
-              )}
-            </form>
+                <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>{siteConfig.email}</span>
+              </a>
+              <a
+                href={siteConfig.phoneHref}
+                className="inline-flex items-center gap-2 text-sm text-sand transition hover:text-white"
+              >
+                <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>{siteConfig.phone}</span>
+              </a>
+              <p className="inline-flex items-start gap-2 text-xs leading-relaxed text-[#B9B0A6]">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-sand" aria-hidden="true" />
+                <span>Clinic: {siteConfig.address}</span>
+              </p>
+            </div>
           </div>
         </div>
 

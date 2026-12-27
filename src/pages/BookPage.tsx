@@ -1,9 +1,9 @@
-import { Calendar, CheckCircle2, Clock, Mail, Sparkles } from 'lucide-react';
+import { Calendar, CheckCircle2, Clock, Mail, MapPin, Phone, Sparkles } from 'lucide-react';
 import { type FormEvent, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { PhysicianBadge } from '../components/PhysicianBadge';
-import { programs } from '../data/programs';
-import { buildMailtoUrl, siteConfig } from '../data/siteConfig';
+import { diseases } from '../data/diseases';
+import { siteConfig, buildMailtoUrl } from '../data/siteConfig';
 
 const timeSlots = [
   '09:00 AM',
@@ -22,38 +22,49 @@ const timezones = [
   'GMT / UTC',
 ];
 
+const todayIso = new Date().toISOString().split('T')[0];
+
+const conditionOptions = [
+  ...diseases.map((d) => ({ slug: d.slug, title: d.name, category: d.category })),
+  { slug: 'general-consultation', title: 'Other / General Consultation', category: 'Ayurvedic Guidance' },
+];
+
 export function BookPage() {
   const [searchParams] = useSearchParams();
-  const initialProgram = searchParams.get('program') ?? programs[0].slug;
+  const initialCondition = searchParams.get('condition') ?? conditionOptions[0].slug;
 
   const [selectedSlug, setSelectedSlug] = useState(
-    programs.some((p) => p.slug === initialProgram) ? initialProgram : programs[0].slug
+    conditionOptions.some((c) => c.slug === initialCondition)
+      ? initialCondition
+      : conditionOptions[0].slug
   );
   const [preferredDate, setPreferredDate] = useState('');
   const [selectedSlot, setSelectedSlot] = useState(timeSlots[0]);
   const [timezone, setTimezone] = useState(timezones[0]);
   const [name, setName] = useState('');
+  const [mobile, setMobile] = useState('');
   const [email, setEmail] = useState('');
   const [goals, setGoals] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
-  const selectedProgram = programs.find((p) => p.slug === selectedSlug) ?? programs[0];
-  const todayIso = new Date().toISOString().split('T')[0];
+  const selectedCondition =
+    conditionOptions.find((c) => c.slug === selectedSlug) ?? conditionOptions[0];
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!name.trim() || !email.trim() || !preferredDate) return;
+    if (!name.trim() || !mobile.trim() || !email.trim() || !preferredDate) return;
 
-    const subject = `Free Consultation Request — ${selectedProgram.title}`;
+    const subject = `Free Consultation Request — ${selectedCondition.title}`;
     const body = [
       `Hello HolisticIndi Team,`,
       ``,
       `I would like to schedule a free 15-minute discovery consultation.`,
       ``,
-      `Program Focus: ${selectedProgram.title}`,
+      `Health Condition: ${selectedCondition.title}`,
       `Preferred Date: ${preferredDate}`,
       `Preferred Time: ${selectedSlot} (${timezone})`,
       `Name: ${name.trim()}`,
+      `Mobile Number: ${mobile.trim()}`,
       `Email: ${email.trim()}`,
       `Health Goals / Notes: ${goals.trim() || 'Not specified'}`,
     ].join('\n');
@@ -74,9 +85,14 @@ export function BookPage() {
             Schedule Your FREE Consultation
           </h1>
           <p className="mt-2 text-sm text-[#55524D] sm:text-base">
-            Choose your program, preferred date &amp; time, and send your request directly to{' '}
-            <a href={`mailto:${siteConfig.email}`} className="font-semibold text-pine underline">
+            Choose your condition, preferred date &amp; time, and send your request directly to{' '}
+            <a href={`mailto:${siteConfig.email}`} className="font-semibold text-pine underline hover:text-herbal">
               {siteConfig.email}
+            </a>{' '}
+            or call{' '}
+            <a href={siteConfig.phoneHref} className="inline-flex items-center gap-1 font-semibold text-pine underline hover:text-herbal">
+              <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+              {siteConfig.phone}
             </a>
             .
           </p>
@@ -96,19 +112,19 @@ export function BookPage() {
             </div>
           </div>
 
-          {/* Step 1: Program */}
+          {/* Step 1: Condition */}
           <div>
             <h2 className="font-display text-lg font-semibold text-pine">
-              1. Select Program Focus
+              1. Select Health Condition
             </h2>
             <div className="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-              {programs.map((program) => {
-                const active = selectedSlug === program.slug;
+              {conditionOptions.map((item) => {
+                const active = selectedSlug === item.slug;
                 return (
                   <button
-                    key={program.slug}
+                    key={item.slug}
                     type="button"
-                    onClick={() => setSelectedSlug(program.slug)}
+                    onClick={() => setSelectedSlug(item.slug)}
                     className={`rounded-xl border p-3.5 text-left transition ${
                       active
                         ? 'border-pine bg-mint/70 ring-2 ring-pine/20'
@@ -116,10 +132,10 @@ export function BookPage() {
                     }`}
                   >
                     <span className="block text-sm font-semibold text-pine">
-                      {program.shortTitle}
+                      {item.title}
                     </span>
                     <span className="mt-0.5 block text-xs text-[#615D57]">
-                      {program.format}
+                      {item.category}
                     </span>
                   </button>
                 );
@@ -199,7 +215,7 @@ export function BookPage() {
             <h2 className="font-display text-lg font-semibold text-pine">
               3. Your Details
             </h2>
-            <div className="mt-3 grid gap-4 sm:grid-cols-2">
+            <div className="mt-3 grid gap-4 sm:grid-cols-3">
               <div>
                 <label htmlFor="consult-name" className="block text-xs font-semibold uppercase tracking-wider text-[#55524D]">
                   Full Name *
@@ -211,6 +227,23 @@ export function BookPage() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Your name"
+                  className="mt-1.5 w-full rounded-xl border border-pine/20 px-3.5 py-2.5 text-sm focus:border-pine focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="consult-mobile" className="block text-xs font-semibold uppercase tracking-wider text-[#55524D]">
+                  Mobile Number *
+                </label>
+                <input
+                  id="consult-mobile"
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  required
+                  value={mobile}
+                  onChange={(e) => setMobile(e.target.value)}
+                  placeholder="+91 98765 43210"
                   className="mt-1.5 w-full rounded-xl border border-pine/20 px-3.5 py-2.5 text-sm focus:border-pine focus:outline-none"
                 />
               </div>
@@ -261,12 +294,17 @@ export function BookPage() {
                 <p className="font-semibold">Email draft prepared!</p>
                 <p className="mt-0.5 text-xs text-emerald-800">
                   Your default email app was opened with your consultation request for{' '}
-                  <strong>{selectedProgram.title}</strong> on <strong>{preferredDate}</strong> at{' '}
+                  <strong>{selectedCondition.title}</strong> on <strong>{preferredDate}</strong> at{' '}
                   <strong>{selectedSlot}</strong>. Send the email to confirm with {siteConfig.email}.
                 </p>
               </div>
             </div>
           )}
+
+          <p className="flex items-center justify-center gap-1.5 text-center text-xs text-[#55524D]">
+            <MapPin className="h-3.5 w-3.5 text-herbal" aria-hidden="true" />
+            <span>Online Voice Consultations &amp; In-Clinic at {siteConfig.address}</span>
+          </p>
         </form>
       </div>
     </div>

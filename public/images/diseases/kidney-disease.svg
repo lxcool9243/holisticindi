@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="400" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8F5EE"/>
+      <stop offset="100%" stop-color="#E6F2E8"/>
+    </linearGradient>
+    <linearGradient id="organ" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1B4D3E"/>
+      <stop offset="100%" stop-color="#2E7D32"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <circle cx="200" cy="150" r="108" fill="#1B4D3E" fill-opacity="0.06"/>
+  <circle cx="200" cy="150" r="82" fill="#2E7D32" fill-opacity="0.08"/>
+  <!-- Left Kidney -->
+  <path d="M168 88c-28 0-48 26-48 62s20 62 48 62c16 0 24-12 24-26 0-12-8-18-8-36s8-24 8-36c0-14-8-26-24-26z" fill="url(#organ)" opacity="0.92"/>
+  <!-- Right Kidney -->
+  <path d="M232 88c28 0 48 26 48 62s-20 62-48 62c-16 0-24-12-24-26 0-12 8-18 8-36s-8-24-8-36c0-14 8-26 24-26z" fill="url(#organ)" opacity="0.92"/>
+  <!-- Ureters -->
+  <path d="M186 154v76M214 154v76" stroke="#D99B26" stroke-width="5" stroke-linecap="round"/>
+  <!-- Ayurvedic Leaf & Drop -->
+  <path d="M200 112c10 14 16 24 16 32a16 16 0 1 1-32 0c0-8 6-18 16-32z" fill="#E8DFD1" stroke="#1B4D3E" stroke-width="3"/>
+  <path d="M150 228c16-14 34-18 50-10-12 16-30 22-50 10z" fill="#2E7D32" opacity="0.8"/>
+  <path d="M250 228c-16-14-34-18-50-10 12 16 30 22 50 10z" fill="#1B4D3E" opacity="0.8"/>
+</svg>

@@ -1,5 +1,5 @@
 import { Calendar, Compass, Heart, Laptop, MessageCircle, Sparkles } from 'lucide-react';
-import { whyChooseItems } from '../../data/programs';
+import { whyChooseItems } from '../../data/siteContent';
 
 const iconMap = {
   sparkles: Sparkles,

@@ -1,4 +1,4 @@
-import { ArrowRight, Globe, Mail } from 'lucide-react';
+import { ArrowRight, Globe, Mail, MapPin, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { siteConfig } from '../../data/siteConfig';
 
@@ -16,12 +16,23 @@ export function CtaDisclaimerSection() {
 
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3 text-sm">
             <a
+              href={siteConfig.phoneHref}
+              className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sand transition hover:bg-white/20 hover:text-white"
+            >
+              <Phone className="h-4 w-4" aria-hidden="true" />
+              <span>{siteConfig.phone}</span>
+            </a>
+            <a
               href={`mailto:${siteConfig.email}`}
-              className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sand transition hover:bg-white/20"
+              className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sand transition hover:bg-white/20 hover:text-white"
             >
               <Mail className="h-4 w-4" aria-hidden="true" />
               <span>{siteConfig.email}</span>
             </a>
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sand">
+              <MapPin className="h-4 w-4" aria-hidden="true" />
+              <span>{siteConfig.address}</span>
+            </span>
             <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sand">
               <Globe className="h-4 w-4" aria-hidden="true" />
               <span>{siteConfig.consultationNote}</span>
